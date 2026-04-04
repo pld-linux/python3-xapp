@@ -2,14 +2,15 @@
 Summary:	Python 3 XApp library
 Summary(pl.UTF-8):	Biblioteka XApp dla Pythona 3
 Name:		python3-%{module}
-Version:	2.4.2
-Release:	2
+Version:	3.0.2
+Release:	1
 License:	LGPL v2+
 Group:		Libraries/Python
 #Source0Download: https://github.com/linuxmint/python3-xapp/tags
 Source0:	https://github.com/linuxmint/python3-xapp/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	d6a533d8c0efaa487cf80cbd3c585af8
+# Source0-md5:	9716447760cc3a2f47a29fda13eb54ad
 URL:		https://github.com/linuxmint/python3-xapp/
+BuildRequires:	gettext-tools
 BuildRequires:	meson >= 0.47.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	python3-modules >= 1:3.2
@@ -46,9 +47,12 @@ rm -rf $RPM_BUILD_ROOT
 %py3_comp $RPM_BUILD_ROOT%{py3_sitescriptdir}
 %py3_ocomp $RPM_BUILD_ROOT%{py3_sitescriptdir}
 
+%find_lang python-xapp
+
 %clean
 rm -rf $RPM_BUILD_ROOT
 
-%files
+%files -f python-xapp.lang
 %defattr(644,root,root,755)
+%doc debian/{changelog,copyright}
 %{py3_sitescriptdir}/xapp
