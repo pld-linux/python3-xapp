@@ -2,13 +2,13 @@
 Summary:	Python 3 XApp library
 Summary(pl.UTF-8):	Biblioteka XApp dla Pythona 3
 Name:		python3-%{module}
-Version:	3.0.2
+Version:	3.0.6
 Release:	1
 License:	LGPL v2+
 Group:		Libraries/Python
 #Source0Download: https://github.com/linuxmint/python3-xapp/tags
 Source0:	https://github.com/linuxmint/python3-xapp/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	9716447760cc3a2f47a29fda13eb54ad
+# Source0-md5:	be44f3dc8acc15ef43131566cbf0499f
 URL:		https://github.com/linuxmint/python3-xapp/
 BuildRequires:	gettext-tools
 BuildRequires:	meson >= 0.47.0
