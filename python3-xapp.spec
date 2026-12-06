@@ -3,7 +3,7 @@ Summary:	Python 3 XApp library
 Summary(pl.UTF-8):	Biblioteka XApp dla Pythona 3
 Name:		python3-%{module}
 Version:	3.0.6
-Release:	1
+Release:	2
 License:	LGPL v2+
 Group:		Libraries/Python
 #Source0Download: https://github.com/linuxmint/python3-xapp/tags
@@ -46,6 +46,9 @@ rm -rf $RPM_BUILD_ROOT
 
 %py3_comp $RPM_BUILD_ROOT%{py3_sitescriptdir}
 %py3_ocomp $RPM_BUILD_ROOT%{py3_sitescriptdir}
+
+# not supported by glibc (as of 2.44)
+%{__rm} -r $RPM_BUILD_ROOT%{_localedir}/ie
 
 %find_lang python-xapp
 
